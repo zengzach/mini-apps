@@ -1,0 +1,83 @@
+<!-- pages/home/home.wxml -->
+<view class="home-page">
+  <!-- 顶部Hero区域 -->
+  <view class="hero">
+    <view class="hero-title">🏸 羽球计分</view>
+    <view class="hero-subtitle">双打比赛，实时计分</view>
+
+    <!-- 有进行中的比赛 -->
+    <block wx:if="{{ongoingMatch}}">
+      <view class="ongoing-card" bindtap="continueMatch">
+        <view class="ongoing-label">📍 比赛进行中</view>
+        <view class="ongoing-teams">
+          <text class="team-a">{{ongoingMatch.teams[0].name}}</text>
+          <view class="ongoing-score">
+            <text class="score-num {{ongoingMatch.setScores[0] > ongoingMatch.setScores[1] ? 'score-winning' : ''}}">
+              {{ongoingMatch.setScores[0]}}
+            </text>
+            <text class="score-sep">:</text>
+            <text class="score-num {{ongoingMatch.setScores[1] > ongoingMatch.setScores[0] ? 'score-winning' : ''}}">
+              {{ongoingMatch.setScores[1]}}
+            </text>
+          </view>
+          <text class="team-b">{{ongoingMatch.teams[1].name}}</text>
+        </view>
+        <view class="ongoing-hint">点击继续计分 →</view>
+      </view>
+    </block>
+
+    <!-- 新建比赛按钮 -->
+    <button class="btn-start" bindtap="startNewMatch">
+      <text>🆕 开始新比赛</text>
+    </button>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最近战绩</text>
+      <text class="section-more" bindtap="goHistory">查看全部 ›</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{recentMatches.length === 0}}" class="empty-state">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无比赛记录</text>
+      <text class="empty-hint">开始第一场比赛吧</text>
+    </view>
+
+    <!-- 记录列表 -->
+    <view
+      wx:for="{{recentMatches}}"
+      wx:key="id"
+      class="match-item"
+      bindtap="viewMatch"
+      data-id="{{item.id}}"
+    >
+      <view class="match-item-left">
+        <view class="match-teams-row">
+          <text class="match-team {{item.winner === 0 ? 'match-winner' : ''}}">{{item.teams[0].name}}</text>
+          <view class="match-score-badge">
+            <text class="{{item.winner === 0 ? 'score-win' : ''}}">{{item.setScores[0]}}</text>
+            <text class="score-colon">:</text>
+            <text class="{{item.winner === 1 ? 'score-win' : ''}}">{{item.setScores[1]}}</text>
+          </view>
+          <text class="match-team {{item.winner === 1 ? 'match-winner' : ''}}">{{item.teams[1].name}}</text>
+        </view>
+        <view class="match-sets">
+          <text wx:for="{{item.sets}}" wx:key="setIndex" wx:for-item="s" class="set-score">
+            {{s.scores[0]}}-{{s.scores[1]}}
+          </text>
+        </view>
+        <text class="match-date">{{item.dateStr}}</text>
+      </view>
+      <view class="match-item-right">
+        <text class="match-status {{item.status === 'playing' ? 'status-playing' : 'status-finished'}}">
+          {{item.status === 'playing' ? '进行中' : '已结束'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

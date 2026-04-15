@@ -1,0 +1,61 @@
+<!-- pages/history/history.wxml -->
+<view class="history-page">
+  <!-- 搜索/筛选 -->
+  <view class="filter-bar">
+    <view class="filter-btn {{filter === 'all' ? 'filter-active' : ''}}" bindtap="setFilter" data-val="all">全部</view>
+    <view class="filter-btn {{filter === 'finished' ? 'filter-active' : ''}}" bindtap="setFilter" data-val="finished">已完成</view>
+    <view class="filter-btn {{filter === 'playing' ? 'filter-active' : ''}}" bindtap="setFilter" data-val="playing">进行中</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{matches.length === 0}}" class="empty-state">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无比赛记录</text>
+  </view>
+
+  <!-- 列表 -->
+  <scroll-view scroll-y class="list-wrap">
+    <view
+      wx:for="{{matches}}"
+      wx:key="id"
+      class="match-card"
+      bindtap="viewMatch"
+      data-id="{{item.id}}"
+      data-status="{{item.status}}"
+    >
+      <!-- 状态标签 -->
+      <view class="match-card-top">
+        <text class="match-date-text">{{item.dateStr}}</text>
+        <text class="status-tag {{item.status === 'playing' ? 'tag-playing' : 'tag-finished'}}">
+          {{item.status === 'playing' ? '⚡ 进行中' : '✅ 已完成'}}
+        </text>
+      </view>
+
+      <!-- 比分展示 -->
+      <view class="match-card-body">
+        <view class="team-block">
+          <text class="tb-name {{item.winner === 0 ? 'tb-winner' : ''}}">{{item.teams[0].name}}</text>
+          <text class="tb-score {{item.winner === 0 ? 'tb-score-win' : ''}}">{{item.setScores[0]}}</text>
+        </view>
+        <view class="vs-block">
+          <text class="vs-text">VS</text>
+          <view class="set-detail-list">
+            <text wx:for="{{item.sets}}" wx:key="setIndex" wx:for-item="s" class="set-mini">
+              {{s.scores[0]}}-{{s.scores[1]}}
+            </text>
+          </view>
+        </view>
+        <view class="team-block team-block-right">
+          <text class="tb-name {{item.winner === 1 ? 'tb-winner' : ''}}">{{item.teams[1].name}}</text>
+          <text class="tb-score {{item.winner === 1 ? 'tb-score-win' : ''}}">{{item.setScores[1]}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="list-bottom-tip" wx:if="{{matches.length > 0}}">
+      共 {{matches.length}} 场比赛记录
+    </view>
+
+    <view class="safe-bottom"></view>
+  </scroll-view>
+</view>

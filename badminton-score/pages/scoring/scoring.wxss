@@ -1,0 +1,295 @@
+/* pages/scoring/scoring.wxss */
+.scoring-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #1a1a2e;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* ===== 顶部状态栏 ===== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 32rpx;
+  background: rgba(255,255,255,0.05);
+  border-bottom: 1rpx solid rgba(255,255,255,0.1);
+}
+.set-info {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+.set-label {
+  font-size: 28rpx;
+  color: rgba(255,255,255,0.7);
+}
+.set-scores {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20rpx;
+  padding: 6rpx 20rpx;
+}
+.set-score-item {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: rgba(255,255,255,0.6);
+  min-width: 30rpx;
+  text-align: center;
+}
+.set-score-item.set-winning {
+  color: #1AAD19;
+}
+.set-score-sep {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.3);
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.btn-undo {
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.1);
+  border-radius: 20rpx;
+  padding: 10rpx 24rpx;
+}
+.btn-menu {
+  font-size: 40rpx;
+  color: rgba(255,255,255,0.7);
+  padding: 0 10rpx;
+  letter-spacing: -4rpx;
+}
+.btn-hover { opacity: 0.6; }
+
+/* ===== 主计分区 ===== */
+.score-area {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+}
+
+.score-half {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 20rpx;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.1s;
+}
+.score-half:active {
+  background: rgba(255,255,255,0.08);
+}
+.score-half.is-serving {
+  background: rgba(26, 173, 25, 0.08);
+}
+
+.score-half-left {
+  border-right: 1rpx solid rgba(255,255,255,0.08);
+}
+
+.team-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+.team-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  max-width: 260rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.serve-badge {
+  font-size: 22rpx;
+  color: #1AAD19;
+  background: rgba(26,173,25,0.15);
+  border-radius: 20rpx;
+  padding: 4rpx 16rpx;
+  margin-top: 10rpx;
+}
+
+.big-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.score-number {
+  font-size: 160rpx;
+  font-weight: 900;
+  color: rgba(255,255,255,0.5);
+  line-height: 1;
+  transition: color 0.3s;
+  font-variant-numeric: tabular-nums;
+}
+.score-number.score-leading {
+  color: #fff;
+  text-shadow: 0 0 40rpx rgba(26,173,25,0.6);
+}
+
+.tap-hint {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.2);
+  margin-top: 30rpx;
+}
+
+.score-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rpx;
+}
+.divider-line {
+  width: 2rpx;
+  height: 60%;
+  background: rgba(255,255,255,0.08);
+}
+
+/* ===== 底部信息 ===== */
+.bottom-bar {
+  padding: 20rpx 32rpx;
+  background: rgba(255,255,255,0.03);
+  border-top: 1rpx solid rgba(255,255,255,0.08);
+  min-height: 100rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+.set-history {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+.set-history-label {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.4);
+}
+.set-history-item {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.06);
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+}
+.hist-win {
+  color: #1AAD19 !important;
+  font-weight: 700;
+}
+.hist-sep { color: rgba(255,255,255,0.2); }
+
+.recent-rally {
+  display: flex;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+.rally-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+.rally-a { background: #1AAD19; }
+.rally-b { background: #e64340; }
+
+/* ===== 弹窗 ===== */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal-box {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 50rpx 40rpx;
+  width: 560rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+.modal-icon { font-size: 80rpx; }
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+}
+.modal-desc {
+  font-size: 26rpx;
+  color: #999;
+}
+.modal-score {
+  font-size: 30rpx;
+  color: #555;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 16rpx 32rpx;
+}
+.modal-set-score {
+  font-size: 24rpx;
+  color: #999;
+}
+.modal-btn {
+  width: 100%;
+  background: #1AAD19;
+  color: #fff;
+  font-size: 30rpx;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-top: 10rpx;
+  border: none;
+}
+
+/* 比赛结束弹窗 */
+.modal-box-win {
+  background: linear-gradient(135deg, #1a1a2e, #2d1b4e);
+  border: 2rpx solid rgba(255,215,0,0.3);
+}
+.modal-icon-big { font-size: 120rpx; }
+.modal-title-big {
+  font-size: 48rpx;
+  font-weight: 900;
+  color: #FFD700;
+}
+.modal-subtitle {
+  font-size: 28rpx;
+  color: rgba(255,255,255,0.7);
+}
+.modal-final-score {
+  margin: 10rpx 0;
+}
+.final-score-text {
+  font-size: 56rpx;
+  font-weight: 900;
+  color: #fff;
+}
+.modal-btn-primary {
+  background: #1AAD19;
+  color: #fff;
+  margin-top: 20rpx;
+}
+.modal-btn-secondary {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  border: 1rpx solid rgba(255,255,255,0.2);
+  margin-top: 0;
+}

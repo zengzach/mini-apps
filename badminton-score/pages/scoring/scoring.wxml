@@ -1,0 +1,131 @@
+<!-- pages/scoring/scoring.wxml -->
+<view class="scoring-page">
+
+  <!-- 顶部状态栏 -->
+  <view class="top-bar">
+    <view class="set-info">
+      <text class="set-label">第 {{currentSetIndex + 1}} 局</text>
+      <view class="set-scores">
+        <text class="set-score-item {{setScores[0] > setScores[1] ? 'set-winning' : ''}}">{{setScores[0]}}</text>
+        <text class="set-score-sep">:</text>
+        <text class="set-score-item {{setScores[1] > setScores[0] ? 'set-winning' : ''}}">{{setScores[1]}}</text>
+      </view>
+    </view>
+    <view class="top-actions">
+      <view class="btn-undo" bindtap="undoPoint" hover-class="btn-hover">
+        ↩ 撤销
+      </view>
+      <view class="btn-menu" bindtap="showMenu" hover-class="btn-hover">⋮</view>
+    </view>
+  </view>
+
+  <!-- 主计分区 -->
+  <view class="score-area">
+
+    <!-- A队 得分区 -->
+    <view
+      class="score-half score-half-left {{serve === 0 ? 'is-serving' : ''}}"
+      bindtap="addPoint"
+      data-team="0"
+    >
+      <view class="team-info">
+        <text class="team-name">{{teams[0].name}}</text>
+        <view wx:if="{{serve === 0}}" class="serve-badge">🏸 发球</view>
+      </view>
+      <view class="big-score">
+        <text class="score-number {{scores[0] > scores[1] ? 'score-leading' : ''}}">
+          {{scores[0]}}
+        </text>
+      </view>
+      <view class="tap-hint">点击得分</view>
+    </view>
+
+    <!-- 中间分隔 -->
+    <view class="score-divider">
+      <view class="divider-line"></view>
+    </view>
+
+    <!-- B队 得分区 -->
+    <view
+      class="score-half score-half-right {{serve === 1 ? 'is-serving' : ''}}"
+      bindtap="addPoint"
+      data-team="1"
+    >
+      <view class="team-info">
+        <text class="team-name">{{teams[1].name}}</text>
+        <view wx:if="{{serve === 1}}" class="serve-badge">🏸 发球</view>
+      </view>
+      <view class="big-score">
+        <text class="score-number {{scores[1] > scores[0] ? 'score-leading' : ''}}">
+          {{scores[1]}}
+        </text>
+      </view>
+      <view class="tap-hint">点击得分</view>
+    </view>
+  </view>
+
+  <!-- 底部信息栏 -->
+  <view class="bottom-bar">
+    <!-- 各局历史 -->
+    <view class="set-history" wx:if="{{setHistory.length > 0}}">
+      <text class="set-history-label">各局</text>
+      <view wx:for="{{setHistory}}" wx:key="index" class="set-history-item">
+        <text class="{{item.winner === 0 ? 'hist-win' : ''}}">{{item.scores[0]}}</text>
+        <text class="hist-sep">-</text>
+        <text class="{{item.winner === 1 ? 'hist-win' : ''}}">{{item.scores[1]}}</text>
+      </view>
+    </view>
+
+    <!-- 最近得分记录 -->
+    <view class="recent-rally" wx:if="{{recentRally.length > 0}}">
+      <view
+        wx:for="{{recentRally}}"
+        wx:key="index"
+        class="rally-dot {{item.team === 0 ? 'rally-a' : 'rally-b'}}"
+      ></view>
+    </view>
+  </view>
+
+  <!-- 换边提示弹窗 -->
+  <view class="modal-mask" wx:if="{{showSideChangeModal}}" bindtap="dismissSideChange">
+    <view class="modal-box" catchtap="">
+      <text class="modal-icon">🔄</text>
+      <text class="modal-title">换边！</text>
+      <text class="modal-desc">双方交换场地</text>
+      <view class="modal-score">
+        <text>{{teams[0].name}} {{scores[0]}} : {{scores[1]}} {{teams[1].name}}</text>
+      </view>
+      <button class="modal-btn" bindtap="dismissSideChange">继续比赛</button>
+    </view>
+  </view>
+
+  <!-- 局胜利弹窗 -->
+  <view class="modal-mask" wx:if="{{showSetWinModal}}" bindtap="dismissSetWin">
+    <view class="modal-box" catchtap="">
+      <text class="modal-icon">🎉</text>
+      <text class="modal-title">{{setWinTeamName}} 赢得第 {{setWinSetIndex + 1}} 局！</text>
+      <view class="modal-score">
+        <text>{{scores[0]}} : {{scores[1]}}</text>
+      </view>
+      <view class="modal-set-score">
+        <text>大比分 {{setScores[0]}} : {{setScores[1]}}</text>
+      </view>
+      <button class="modal-btn" bindtap="dismissSetWin">开始下一局</button>
+    </view>
+  </view>
+
+  <!-- 比赛结束弹窗 -->
+  <view class="modal-mask" wx:if="{{showMatchWinModal}}">
+    <view class="modal-box modal-box-win" catchtap="">
+      <text class="modal-icon-big">🏆</text>
+      <text class="modal-title-big">{{matchWinTeamName}}</text>
+      <text class="modal-subtitle">赢得比赛！</text>
+      <view class="modal-final-score">
+        <text class="final-score-text">{{setScores[0]}} : {{setScores[1]}}</text>
+      </view>
+      <button class="modal-btn modal-btn-primary" bindtap="goResult">查看战报</button>
+      <button class="modal-btn modal-btn-secondary" bindtap="goHome">返回首页</button>
+    </view>
+  </view>
+
+</view>

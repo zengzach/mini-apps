@@ -1,0 +1,98 @@
+<!-- pages/result/result.wxml -->
+<view class="result-page">
+
+  <!-- 战报卡片（同时也是截图区域） -->
+  <view class="share-card" id="shareCard">
+
+    <!-- 顶部 -->
+    <view class="card-header">
+      <text class="card-title">🏸 羽球战报</text>
+      <text class="card-date">{{dateStr}}</text>
+    </view>
+
+    <!-- 胜者 -->
+    <view class="winner-banner">
+      <text class="trophy">🏆</text>
+      <text class="winner-name">{{summary.teams[summary.winner].name}}</text>
+      <text class="winner-label">获胜</text>
+    </view>
+
+    <!-- 大比分 -->
+    <view class="final-score-row">
+      <view class="final-team">
+        <text class="final-team-name">{{summary.teams[0].name}}</text>
+        <text class="final-score {{summary.winner === 0 ? 'score-win' : 'score-lose'}}">
+          {{summary.setScores[0]}}
+        </text>
+      </view>
+      <text class="final-colon">:</text>
+      <view class="final-team">
+        <text class="final-team-name">{{summary.teams[1].name}}</text>
+        <text class="final-score {{summary.winner === 1 ? 'score-win' : 'score-lose'}}">
+          {{summary.setScores[1]}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 各局详情 -->
+    <view class="sets-detail">
+      <view
+        wx:for="{{summary.setDetails}}"
+        wx:key="index"
+        class="set-row {{item.winner !== null ? '' : 'set-ongoing'}}"
+      >
+        <text class="set-index">第 {{index + 1}} 局</text>
+        <view class="set-score-pair">
+          <text class="set-s {{item.winner === 0 ? 'set-winner' : ''}}">{{item.scores[0]}}</text>
+          <text class="set-dash"> — </text>
+          <text class="set-s {{item.winner === 1 ? 'set-winner' : ''}}">{{item.scores[1]}}</text>
+        </view>
+        <text wx:if="{{item.winner !== null}}" class="set-tag">
+          {{summary.teams[item.winner].name}} 胜
+        </text>
+        <text wx:else class="set-tag set-tag-ongoing">未完成</text>
+      </view>
+    </view>
+
+    <!-- 统计 -->
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{summary.totalPoints}}</text>
+        <text class="stat-label">总得分数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{summary.setDetails.length}}</text>
+        <text class="stat-label">共几局</text>
+      </view>
+      <view wx:if="{{summary.duration}}" class="stat-divider"></view>
+      <view wx:if="{{summary.duration}}" class="stat-item">
+        <text class="stat-num">{{summary.duration}}</text>
+        <text class="stat-label">分钟</text>
+      </view>
+    </view>
+
+    <view class="card-watermark">羽球计分小程序</view>
+  </view>
+
+  <!-- Canvas（隐藏，用于生成图片） -->
+  <canvas canvas-id="shareCanvas" class="share-canvas"></canvas>
+
+  <!-- 操作按钮 -->
+  <view class="action-area">
+    <button class="btn-share" open-type="share">
+      📤 分享给朋友
+    </button>
+    <button class="btn-save" bindtap="saveImage">
+      💾 保存战报图片
+    </button>
+    <button class="btn-new" bindtap="startNew">
+      🆕 开始新比赛
+    </button>
+    <button class="btn-home" bindtap="goHome">
+      返回首页
+    </button>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
